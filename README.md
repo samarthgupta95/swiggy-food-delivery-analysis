@@ -2,8 +2,6 @@
 
 A Python exploratory analysis of 15,000 food delivery orders across 10 Indian cities, covering a full year (January to December 2025). It looks at what customers order and spend, how deliveries perform, and what shapes customer ratings, and it asks one question: **what drives delivery time and customer satisfaction, and where should Swiggy act first?**
 
-Built as an internship project for SapphireIQ. The analysis is exploratory. It shows patterns in the data and does not prove what causes them.
-
 ![Average rating by delivery time](images/avg_rating_by_dt.png)
 
 ---
@@ -12,7 +10,7 @@ Built as an internship project for SapphireIQ. The analysis is exploratory. It s
 
 SapphireIQ is a data analytics consultancy, and Swiggy is the client in this case study. Swiggy handles a large volume of orders across several cities, customers expect faster deliveries, and competition keeps rising. Management wants a clear picture of ordering habits, food preferences, restaurant and city performance, peak ordering hours, and the factors behind delivery experience and ratings.
 
-This project takes the order-level file, checks and prepares it, builds time-based features, and works through four objectives from the brief. It ends with findings, recommendations and an honest list of limitations. The deliverable is a single Jupyter notebook. There is no dashboard, because the brief asks for Python analysis and a written report only.
+This project takes the order-level file, checks and prepares it, builds time-based features, and works through four objectives from the brief. It ends with findings, recommendations and an honest list of limitations. 
 
 A deliberate part of the project is honesty about the data. Cities, categories and weekdays come out very close to each other on almost every measure, and the notebook says so instead of forcing a ranking into a story.
 
