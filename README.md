@@ -10,7 +10,7 @@ A Python exploratory analysis of 15,000 food delivery orders across 10 Indian ci
 
 SapphireIQ is a data analytics consultancy, and Swiggy is the client in this case study. Swiggy handles a large volume of orders across several cities, customers expect faster deliveries, and competition keeps rising. Management wants a clear picture of ordering habits, food preferences, restaurant and city performance, peak ordering hours, and the factors behind delivery experience and ratings.
 
-This project takes the order-level file, checks and prepares it, builds time-based features, and works through four objectives from the brief. It ends with findings, recommendations and an honest list of limitations. 
+This project takes the order-level file, checks and prepares it, builds time-based features, and works through four objectives from the brief. It ends with findings, recommendations and an honest list of limitations.
 
 A deliberate part of the project is honesty about the data. Cities, categories and weekdays come out very close to each other on almost every measure, and the notebook says so instead of forcing a ranking into a story.
 
@@ -23,15 +23,23 @@ swiggy-food-delivery-analysis/
 │   └── swiggy_delivery_analysis.ipynb     Full analysis: preparation, features, four objectives, findings
 ├── data/
 │   └── Swiggy Food Delivery Data Analysis.csv     Order-level dataset (15,000 rows)
-├── images/                                Charts used in this README
-│   ├── orders_by_city.png
-│   ├── order_value_by_fc.png
-│   ├── dist_of_ratings.png
-│   ├── dist_of_pp.png
-│   ├── dist_of_order_status.png
-│   ├── avg_ot_by_ov_segments.png
+├── images/                                Charts exported from the notebook
+│   ├── aov_by_fc_city.png
+│   ├── avg_dt_city.png
 │   ├── avg_order_value_by_city.png
-│   └── avg_rating_by_dt.png
+│   ├── avg_ot_by_ov_segments.png
+│   ├── avg_rating_by_dt.png
+│   ├── avg_rating_city_fc.png
+│   ├── dist_of_order_status.png
+│   ├── dist_of_pp.png
+│   ├── dist_of_ratings.png
+│   ├── hourwise_orders.png
+│   ├── no_of_orders_by_dayofweek.png
+│   ├── order_by_fc_tp.png
+│   ├── order_value_by_fc.png
+│   ├── orders_by_city.png
+│   ├── orders_by_fc_city.png
+│   └── relationship_bw_dt_rating.png
 └── .gitignore
 ```
 
@@ -80,19 +88,9 @@ Full detail is in `analysis/swiggy_delivery_analysis.ipynb`.
 
 ### Objective 1: Overall order and customer patterns
 
-North Indian, Biryani, South Indian and Chinese together take 53% of orders, and the ranking by order value is the same as the ranking by order count. Orders are spread almost evenly across the ten cities.
+North Indian, Biryani, South Indian and Chinese together take 53% of orders, and the ranking by order value is the same as the ranking by order count. Orders are spread almost evenly across the ten cities. Ratings cluster around 4.0, UPI is the most used payment method, and 93.9% of orders are delivered. The charts for city split, ratings, payments and order status are in the notebook.
 
 ![Order value and orders by food category](images/order_value_by_fc.png)
-
-![Orders by city](images/orders_by_city.png)
-
-Ratings cluster around 4.0, UPI is the most used payment method, and 93.9% of orders are delivered.
-
-![Distribution of ratings](images/dist_of_ratings.png)
-
-![Distribution of payment methods](images/dist_of_pp.png)
-
-![Distribution of order status](images/dist_of_order_status.png)
 
 ### Objective 2: Orders and delivery performance
 
@@ -100,19 +98,19 @@ Order value has no effect on delivery time. Average delivery time is almost iden
 
 ![Average delivery time by order value segment](images/avg_ot_by_ov_segments.png)
 
-Average order value differs by only about 3% between the highest and lowest city.
-
-![Average order value by city](images/avg_order_value_by_city.png)
-
-Delivery time and rating move in opposite directions. The scatter plot and band chart at the top of this README show the average rating falling steadily from 4.21 for deliveries under 30 minutes to 3.65 for deliveries over 60 minutes.
+Average order value differs by only about 3% between the highest and lowest city. Delivery time and rating move in opposite directions. The scatter plot and band chart at the top of this README show the average rating falling steadily from 4.21 for deliveries under 30 minutes to 3.65 for deliveries over 60 minutes.
 
 ### Objective 3: Group comparisons
 
-Cities, categories and restaurants are close on order value, delivery time and rating. Lucknow and Chennai have the longest average delivery times, but the whole range across cities is about one minute. North Indian and Biryani restaurants lead in every city by order count, and each restaurant belongs to a single food category. The category-by-city heatmaps are in the notebook.
+Cities, categories and restaurants are close on order value, delivery time and rating. Lucknow and Chennai have the longest average delivery times, but the whole range across cities is about one minute. North Indian and Biryani restaurants lead in every city by order count, and each restaurant belongs to a single food category. Average order value by food category and city ranges from Rs 546 to Rs 673, but each cell holds as few as 72 orders, so most of that spread is likely noise. The other comparison charts are in the notebook.
+
+![Average order value by food category and city](images/aov_by_fc_city.png)
 
 ### Objective 4: Ordering trends
 
 Orders start at 10:00, build steadily and peak at 20:00, with 52% of all orders placed from 19:00. Delivery takes noticeably longer in that window at the same average distance (see findings below). Days of the week are nearly even, and the food category mix barely changes between time periods.
+
+![Orders by hour of the day](images/hourwise_orders.png)
 
 ## Key findings snapshot
 
